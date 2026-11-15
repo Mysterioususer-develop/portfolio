@@ -102,14 +102,14 @@
       {
         "label": "03 / Make the image",
         "title": "Build",
-        "body": "I create the thumbnail, shaping the composition, lighting, and details.",
+        "body": "I finalize the composition and create a raw version of the thumbnail before moving to post-processing.",
         "image": "assets/uploads/4566a408fd0fc866db2c116f.png",
         "alt": "Completed Minecraft artwork for Vivilly"
       },
       {
         "label": "04 / Ready to upload",
         "title": "Final",
-        "body": "We review the finished image and prepare the final thumbnail for delivery.",
+        "body": "I edit the thumbnail by adding lighting, shadows, and polish to the thumbnail before finalizing.",
         "image": "assets/uploads/1b918b15cd995667e851e1f0.png",
         "alt": "Finished Minecraft thumbnail for GoldActual"
       }
