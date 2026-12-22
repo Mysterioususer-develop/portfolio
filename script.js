@@ -177,32 +177,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         demo.className = `brief-demo${showImage ? '' : ' brief-demo-no-image'}`;
         demo.setAttribute('role', 'group');
         demo.setAttribute('aria-label', 'Example project brief conversation');
-        demo.innerHTML = '<div class="brief-demo-header"><span>Example conversation</span><span>Brief / 01</span></div>';
-        let delay = .12;
+        demo.innerHTML = '<div class="brief-demo-header"><span>Creative intake / 01</span><span>Creator × Larzy</span></div>';
         step.conversation.forEach((line, index) => {
-          if (index) delay += .8;
-          if (line.speaker === 'Larzy' && index && step.conversation[index - 1]?.speaker !== 'Larzy') {
-            const typing = document.createElement('div');
-            typing.className = 'brief-typing'; typing.setAttribute('aria-hidden', 'true');
-            typing.style.setProperty('--brief-typing-delay', `${delay - .35}s`);
-            typing.innerHTML = '<i></i><i></i><i></i>';
-            demo.append(typing);
-            delay += .65;
-          }
           const message = document.createElement('div');
           message.className = `brief-message brief-message-${line.speaker === 'Larzy' ? 'larzy' : 'creator'}`;
-          message.style.setProperty('--brief-delay', `${delay}s`);
+          message.style.setProperty('--brief-delay', `${.12 + index * .38}s`);
+          const number = document.createElement('span'); number.className = 'brief-message-index'; number.textContent = String(index + 1).padStart(2, '0'); number.setAttribute('aria-hidden', 'true');
+          const messageContent = document.createElement('div'); messageContent.className = 'brief-message-content';
           const speaker = document.createElement('span'); speaker.className = 'brief-speaker'; speaker.textContent = line.speaker;
           const text = document.createElement('p'); text.textContent = line.text || '';
-          message.append(speaker, text);
+          messageContent.append(speaker, text);
           if (showImage && index === step.conversation.length - 1) {
             const attachment = document.createElement('figure'); attachment.className = 'brief-attachment';
             if (step.conversationCaption) {
               const caption = document.createElement('figcaption'); caption.textContent = step.conversationCaption;
               attachment.append(caption);
             }
-            attachment.append(img); message.append(attachment);
+            attachment.append(img); messageContent.append(attachment);
           }
+          message.append(number, messageContent);
           demo.append(message);
         });
         li.append(copy, demo);
