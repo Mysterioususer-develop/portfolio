@@ -178,31 +178,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         demo.setAttribute('role', 'group');
         demo.setAttribute('aria-label', 'Example project brief conversation');
         demo.innerHTML = '<div class="brief-demo-header"><span>Example conversation</span></div>';
-        let exchange;
         step.conversation.forEach((line, index) => {
-          if (index % 2 === 0) {
-            exchange = document.createElement('div');
-            exchange.className = 'brief-exchange';
-            exchange.style.setProperty('--brief-delay', `${.1 + Math.floor(index / 2) * .45}s`);
-            demo.append(exchange);
-          }
           const message = document.createElement('div');
           message.className = `brief-message brief-message-${line.speaker === 'Larzy' ? 'larzy' : 'creator'}`;
+          message.style.setProperty('--brief-delay', `${.1 + index * .25}s`);
           const messageContent = document.createElement('div'); messageContent.className = 'brief-message-content';
           const speaker = document.createElement('span'); speaker.className = 'brief-speaker'; speaker.textContent = line.speaker;
+          const messageBody = document.createElement('div'); messageBody.className = 'brief-message-body';
           const text = document.createElement('p'); text.textContent = line.text || '';
-          messageContent.append(speaker, text);
+          messageBody.append(text);
           if (showImage && index === step.conversation.length - 1) {
             const attachment = document.createElement('figure'); attachment.className = 'brief-attachment';
             if (step.conversationCaption) {
               const caption = document.createElement('figcaption'); caption.textContent = step.conversationCaption;
               attachment.append(caption);
             }
-            attachment.append(img); messageContent.append(attachment);
+            attachment.append(img); messageBody.append(attachment);
           }
+          messageContent.append(speaker, messageBody);
           message.append(messageContent);
-          exchange.append(message);
-          if (exchange.children.length === 2) exchange.classList.add('brief-exchange-paired');
+          demo.append(message);
         });
         li.append(copy, demo);
       } else li.append(copy, img);
