@@ -235,21 +235,24 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){.process-section{padding:50px 0 42px}.process-section .section-heading{margin-bottom:22px}.process-list li,.process-list li+li,.process-list li:last-child{grid-template-columns:1fr;gap:16px;min-height:0;padding:32px 0}.process-list li h3{font-size:clamp(48px,9vw,68px)}.process-list li p{margin-bottom:0}.process-list li>img{width:min(85%,440px)}.lightbox{padding:68px 18px 85px}.lightbox img{max-height:calc(100dvh - 180px)}.lightbox-close{top:16px;right:17px}.lightbox-arrow{top:auto;bottom:15px;transform:none}.lightbox-arrow:hover{transform:scale(1.06)}.lightbox-prev{left:calc(50% - 62px)}.lightbox-next{right:calc(50% - 62px)}}
 @media(max-width:520px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.review-card{flex-basis:min(86vw,400px);height:355px}.review-card p{font-size:17px}.review-card-long p{font-size:15px}.process-list li,.process-list li+li,.process-list li:last-child{width:auto;padding:28px 0}.project-dialog{max-height:calc(100dvh - 26px)}}
 
-/* Brief step: two clear voices within the existing purple palette. */
-.brief-demo{display:flex;flex-direction:column;justify-self:end;gap:14px;width:min(100%,600px);padding:20px;border:1px solid #8c6b9c;border-radius:14px;background:#1e1725;box-shadow:0 25px 70px #09051266;overflow:hidden}
+/* Brief step: paired creative notes make the exchange distinct from a chat mockup. */
+.brief-demo{display:flex;flex-direction:column;justify-self:end;width:min(100%,620px);padding:22px 24px;border:1px solid #8c6b9c;border-radius:10px;background:#1e1725;box-shadow:0 25px 70px #09051266;overflow:hidden}
 .brief-demo-header{padding:0 0 14px;border-bottom:1px solid #6a5473;text-transform:uppercase;letter-spacing:.13em}
 .process-list li .brief-demo-header span{color:#e6d5eb;font:700 11px/1.4 var(--body)}
-.brief-message{align-self:flex-start;width:fit-content;max-width:85%;padding:12px 15px;border:1px solid #6e607b;border-radius:11px 11px 11px 3px;background:#342b3e;box-shadow:none}
-.brief-message-larzy{align-self:flex-end;border-color:#bc83ac;border-radius:11px 11px 3px 11px;background:#5d3d5b}
+.brief-exchange{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;padding:19px 0 21px;border-bottom:1px solid #594662}
+.brief-exchange:last-child{border-bottom:0;padding-bottom:0}
+.brief-exchange-paired:after{content:"→";position:absolute;top:28px;left:50%;transform:translateX(-50%);color:#c796bb;font:400 18px/1 var(--body)}
+.brief-message{min-width:0;padding:0 0 0 13px;border:0;border-left:2px solid #8d7a9a;border-radius:0;background:none;box-shadow:none}
+.brief-message-larzy{border-left-color:#eda7ce}
 .brief-message-content{min-width:0}
-.process-list li .brief-speaker{display:block;margin-bottom:5px;color:#ffd5ed;font:700 10px/1.3 var(--body);letter-spacing:.13em;text-transform:uppercase}
+.process-list li .brief-speaker{display:block;margin-bottom:6px;color:#ffd5ed;font:700 10px/1.3 var(--body);letter-spacing:.13em;text-transform:uppercase}
 .brief-message-creator .brief-speaker{color:#d6c6e2}
 .process-list li .brief-message p{max-width:none;margin:0;color:#fff8ff;font:500 15px/1.5 var(--body)}
 .brief-attachment{margin:13px 0 0}
 .brief-attachment figcaption{margin-bottom:6px;color:#f1dcec;font:600 10px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase}
 .process-list li .brief-attachment img{position:static;display:block;width:min(190px,100%);height:auto;aspect-ratio:16/9;transform:none;opacity:1;border:1px solid #d3b2dc;border-radius:4px;box-shadow:none;object-fit:cover}
 @keyframes brief-enter{to{opacity:1;transform:translateY(0)}}
-.brief-demo[data-animate="true"] .brief-message{opacity:0;transform:translateY(10px)}
-.brief-demo[data-animate="true"].is-playing .brief-message{animation:brief-enter .48s cubic-bezier(.2,.8,.2,1) var(--brief-delay,0s) forwards}
-@media(max-width:760px){.brief-demo{gap:11px;padding:16px}.brief-demo-header{padding-bottom:12px}.brief-message{max-width:90%;padding:11px 13px}.process-list li .brief-message p{font-size:13px}.process-list li .brief-attachment img{width:min(175px,100%)}}
-@media(prefers-reduced-motion:reduce){.brief-demo[data-animate="true"] .brief-message{opacity:1;transform:none;animation:none}}
+.brief-demo[data-animate="true"] .brief-exchange{opacity:0;transform:translateY(10px)}
+.brief-demo[data-animate="true"].is-playing .brief-exchange{animation:brief-enter .48s cubic-bezier(.2,.8,.2,1) var(--brief-delay,0s) forwards}
+@media(max-width:760px){.brief-demo{padding:18px}.brief-demo-header{padding-bottom:12px}.brief-exchange{gap:20px;padding:16px 0 18px}.brief-exchange-paired:after{top:23px}.brief-message{padding-left:9px}.process-list li .brief-message p{font-size:13px}.process-list li .brief-attachment img{width:min(175px,100%)}}
+@media(prefers-reduced-motion:reduce){.brief-demo[data-animate="true"] .brief-exchange{opacity:1;transform:none;animation:none}}

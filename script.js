@@ -178,10 +178,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         demo.setAttribute('role', 'group');
         demo.setAttribute('aria-label', 'Example project brief conversation');
         demo.innerHTML = '<div class="brief-demo-header"><span>Example conversation</span></div>';
+        let exchange;
         step.conversation.forEach((line, index) => {
+          if (index % 2 === 0) {
+            exchange = document.createElement('div');
+            exchange.className = 'brief-exchange';
+            exchange.style.setProperty('--brief-delay', `${.1 + Math.floor(index / 2) * .45}s`);
+            demo.append(exchange);
+          }
           const message = document.createElement('div');
           message.className = `brief-message brief-message-${line.speaker === 'Larzy' ? 'larzy' : 'creator'}`;
-          message.style.setProperty('--brief-delay', `${.12 + index * .38}s`);
           const messageContent = document.createElement('div'); messageContent.className = 'brief-message-content';
           const speaker = document.createElement('span'); speaker.className = 'brief-speaker'; speaker.textContent = line.speaker;
           const text = document.createElement('p'); text.textContent = line.text || '';
@@ -195,7 +201,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             attachment.append(img); messageContent.append(attachment);
           }
           message.append(messageContent);
-          demo.append(message);
+          exchange.append(message);
+          if (exchange.children.length === 2) exchange.classList.add('brief-exchange-paired');
         });
         li.append(copy, demo);
       } else li.append(copy, img);
