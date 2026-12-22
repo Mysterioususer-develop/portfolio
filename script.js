@@ -177,12 +177,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         demo.className = `brief-demo${showImage ? '' : ' brief-demo-no-image'}`;
         demo.setAttribute('role', 'group');
         demo.setAttribute('aria-label', 'Example project brief conversation');
-        demo.innerHTML = '<div class="brief-demo-header"><span>Creative intake / 01</span><span>Creator × Larzy</span></div>';
+        demo.innerHTML = '<div class="brief-demo-header"><span>Example conversation</span></div>';
         step.conversation.forEach((line, index) => {
           const message = document.createElement('div');
           message.className = `brief-message brief-message-${line.speaker === 'Larzy' ? 'larzy' : 'creator'}`;
           message.style.setProperty('--brief-delay', `${.12 + index * .38}s`);
-          const number = document.createElement('span'); number.className = 'brief-message-index'; number.textContent = String(index + 1).padStart(2, '0'); number.setAttribute('aria-hidden', 'true');
           const messageContent = document.createElement('div'); messageContent.className = 'brief-message-content';
           const speaker = document.createElement('span'); speaker.className = 'brief-speaker'; speaker.textContent = line.speaker;
           const text = document.createElement('p'); text.textContent = line.text || '';
@@ -195,7 +194,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             attachment.append(img); messageContent.append(attachment);
           }
-          message.append(number, messageContent);
+          message.append(messageContent);
           demo.append(message);
         });
         li.append(copy, demo);

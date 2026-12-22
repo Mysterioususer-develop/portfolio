@@ -235,18 +235,15 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){.process-section{padding:50px 0 42px}.process-section .section-heading{margin-bottom:22px}.process-list li,.process-list li+li,.process-list li:last-child{grid-template-columns:1fr;gap:16px;min-height:0;padding:32px 0}.process-list li h3{font-size:clamp(48px,9vw,68px)}.process-list li p{margin-bottom:0}.process-list li>img{width:min(85%,440px)}.lightbox{padding:68px 18px 85px}.lightbox img{max-height:calc(100dvh - 180px)}.lightbox-close{top:16px;right:17px}.lightbox-arrow{top:auto;bottom:15px;transform:none}.lightbox-arrow:hover{transform:scale(1.06)}.lightbox-prev{left:calc(50% - 62px)}.lightbox-next{right:calc(50% - 62px)}}
 @media(max-width:520px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}.review-card{flex-basis:min(86vw,400px);height:355px}.review-card p{font-size:17px}.review-card-long p{font-size:15px}.process-list li,.process-list li+li,.process-list li:last-child{width:auto;padding:28px 0}.project-dialog{max-height:calc(100dvh - 26px)}}
 
-/* Brief step: an editorial intake transcript rather than a messaging mockup. */
-.brief-demo{display:flex;flex-direction:column;justify-self:end;width:min(100%,600px);padding:0 24px;border:1px solid #8c6b9c;border-radius:4px;background:#211828;box-shadow:0 25px 70px #09051266;overflow:hidden}
-.brief-demo-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0 17px;border-bottom:1px solid #86678e;text-transform:uppercase;letter-spacing:.15em}
-.process-list li .brief-demo-header span{color:#ddc4e3;font:700 10px/1.4 var(--body)}
-.process-list li .brief-demo-header span:last-child{color:#f1acd4;text-align:right}
-.brief-message{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;width:100%;max-width:none;padding:16px 6px 17px 0;border:0;border-bottom:1px solid #604b68;border-radius:0;background:transparent;box-shadow:none}
-.brief-message:last-child{border-bottom:0}
-.brief-message-larzy{background:linear-gradient(90deg,rgba(178,122,194,.12),transparent 85%);box-shadow:inset 3px 0 #b58bc1}
-.process-list li .brief-message-index{display:block;padding:1px 0 0 12px;color:#bda0c5;font:700 11px/1.4 var(--body);letter-spacing:.08em}
+/* Brief step: two clear voices within the existing purple palette. */
+.brief-demo{display:flex;flex-direction:column;justify-self:end;gap:14px;width:min(100%,600px);padding:20px;border:1px solid #8c6b9c;border-radius:14px;background:#1e1725;box-shadow:0 25px 70px #09051266;overflow:hidden}
+.brief-demo-header{padding:0 0 14px;border-bottom:1px solid #6a5473;text-transform:uppercase;letter-spacing:.13em}
+.process-list li .brief-demo-header span{color:#e6d5eb;font:700 11px/1.4 var(--body)}
+.brief-message{align-self:flex-start;width:fit-content;max-width:85%;padding:12px 15px;border:1px solid #6e607b;border-radius:11px 11px 11px 3px;background:#342b3e;box-shadow:none}
+.brief-message-larzy{align-self:flex-end;border-color:#bc83ac;border-radius:11px 11px 3px 11px;background:#5d3d5b}
 .brief-message-content{min-width:0}
-.process-list li .brief-speaker{display:block;margin-bottom:5px;color:#efc3e4;font:700 10px/1.3 var(--body);letter-spacing:.13em;text-transform:uppercase}
-.brief-message-creator .brief-speaker{color:#c9b1cf}
+.process-list li .brief-speaker{display:block;margin-bottom:5px;color:#ffd5ed;font:700 10px/1.3 var(--body);letter-spacing:.13em;text-transform:uppercase}
+.brief-message-creator .brief-speaker{color:#d6c6e2}
 .process-list li .brief-message p{max-width:none;margin:0;color:#fff8ff;font:500 15px/1.5 var(--body)}
 .brief-attachment{margin:13px 0 0}
 .brief-attachment figcaption{margin-bottom:6px;color:#f1dcec;font:600 10px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase}
@@ -254,5 +251,5 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes brief-enter{to{opacity:1;transform:translateY(0)}}
 .brief-demo[data-animate="true"] .brief-message{opacity:0;transform:translateY(10px)}
 .brief-demo[data-animate="true"].is-playing .brief-message{animation:brief-enter .48s cubic-bezier(.2,.8,.2,1) var(--brief-delay,0s) forwards}
-@media(max-width:760px){.brief-demo{padding:0 16px}.brief-demo-header{padding:16px 0}.brief-message{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:14px 4px 15px 0}.process-list li .brief-message-index{padding-left:7px}.process-list li .brief-message p{font-size:13px}.process-list li .brief-attachment img{width:min(175px,100%)}}
+@media(max-width:760px){.brief-demo{gap:11px;padding:16px}.brief-demo-header{padding-bottom:12px}.brief-message{max-width:90%;padding:11px 13px}.process-list li .brief-message p{font-size:13px}.process-list li .brief-attachment img{width:min(175px,100%)}}
 @media(prefers-reduced-motion:reduce){.brief-demo[data-animate="true"] .brief-message{opacity:1;transform:none;animation:none}}
